@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sakthivel S - Portfolio</title>
+
+    
+
+    <!-- Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+
+    
+
+    <!-- Google Font --><link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    
+
+    <style>
+
+        /* Base styles */
+
+        html {
+
+            scroll-behavior: smooth;
+
+        }
+
+        body {
+
+            font-family: 'Inter', sans-serif;
+
+            color: #1f2937; /* gray-800 */
+
+            /* Animated Gradient Background */
+
+            background: linear-gradient(135deg, #e0eafc, #cfdef3, #a7c5eb, #89a6d0);
+
+            background-size: 400% 400%;
+
+            animation: gradientBG 20s ease infinite;
+
+            overflow-y: scroll;
+
+        }
+
+        /* Gradient Animation */
+
+        @keyframes gradientBG {
+
+            0% { background-position: 0% 50%; }
+
+            50% { background-position: 100% 50%; }
+
+            100% { background-position: 0% 50%; }
+
+        }
+
+        
+
+        /* Glassmorphism card style */
+
+        .glass-card {
+
+            background: rgba(255, 255, 255, 0.7);
+
+            backdrop-filter: blur(12px) saturate(150%);
+
+            -webkit-backdrop-filter: blur(12px) saturate(150%);
+
+            border-radius: 1.5rem; /* rounded-3xl */
+
+            border: 1px solid rgba(255, 255, 255, 0.4);
+
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+
+            transition: all 0.3s ease;
+
+        }
+
+        .section-title {
+
+            @apply text-4xl font-bold text-center text-blue-800 mb-12;
+
+        }
+
+        /* --- Skill Card Styles --- */
+
+        .skill-card {
+
+            @apply glass-card p-6 h-full;
+
+        }
+
+        .skill-card:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.15);
+
+        }
+
+        .skill-title {
+
+            @apply text-xl font-bold text-blue-700 mb-2;
+
+        }
+
+        .skill-desc {
+
+            @apply text-sm text-gray-700 leading-relaxed;
+
+        }
+
+        
+
+        /* --- Project: Digital Clock --- */
+
+        #digital-clock {
+
+            font-family: 'Inter', sans-serif;
+
+            font-weight: 800;
+
+            font-size: clamp(2.5rem, 10vw, 4rem); /* Responsive font size */
+
+            letter-spacing: 0.05em;
+
+            color: #ffffff;
+
+            background: linear-gradient(145deg, #1f2937, #374151); /* gray-800 to gray-700 */
+
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+
+            border-radius: 1rem;
+
+            padding: 1.5rem 2rem;
+
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+
+            text-align: center;
+
+        }
+
+        /* --- Project: Mini Calculator --- */
+
+        #calculator {
+
+            @apply p-4 rounded-2xl;
+
+            background: linear-gradient(145deg, #1f2937, #374151);
+
+        }
+
+        #calc-display {
+
+            @apply w-full h-20 bg-gray-900 text-white text-right text-4xl font-bold p-4 rounded-lg mb-4 truncate;
+
+            color: #e5e7eb;
+
+        }
+
+        .calc-btn {
+
+            font-family: 'Inter', sans-serif;
+
+            font-weight: 600;
+
+            border: none;
+
+            cursor: pointer;
+
+            transition: all 0.15s ease-out;
+
+            @apply text-xl sm:text-2xl p-4 rounded-xl h-16 w-16;
+
+        }
+
+        .calc-btn:active {
+
+            transform: scale(0.95);
+
+        }
+
+        .calc-btn-num {
+
+            background: linear-gradient(145deg, #f9fafb, #e5e7eb); /* gray-50 to gray-200 */
+
+            color: #1f2937; /* gray-800 */
+
+        }
+
+        .calc-btn-op {
+
+            background: linear-gradient(145deg, #ebf8ff, #bae6fd); /* blue-50 to blue-200 */
+
+            color: #1d4ed8; /* blue-700 */
+
+        }
+
+        .calc-btn-eq {
+
+            background: linear-gradient(145deg, #34d399, #10b981); /* green-400 to green-500 */
+
+            color: white;
+
+        }
+
+        .calc-btn-clear {
+
+            background: linear-gradient(145deg, #fee2e2, #fca5a5); /* red-100 to red-300 */
+
+            color: #b91c1c; /* red-700 */
+
+        }
+
+    </style>
+
+</head>
+
+<body class="antialiased">
+
+    <!-- Header & Navigation --><header class="bg-white/70 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+
+            <a href="#home" class="text-2xl font-bold text-blue-800">Sakthivel S</a>
+
+            <div class="space-x-4 md:space-x-6">
+
+                <a href="#home" class="text-gray-700 hover:text-blue-600 font-medium">Home</a>
+
+                <a href="#skills" class="text-gray-700 hover:text-blue-600 font-medium">Skills</a>
+
+                <a href="#projects" class="text-gray-700 hover:text-blue-600 font-medium">Projects</a>
+
+                <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium">Contact</a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- Main Content --><main class="container mx-auto px-6 py-12">
+
+        <!-- Home/Hero Section --><section id="home" class="min-h-[80vh] flex flex-col justify-center items-center text-center">
+
+            <div class="max-w-3xl">
+
+                <!-- Your Photo --><img src="sakthivel_profile.jpg" alt="Sakthivel S Profile" class="w-40 h-40 rounded-full mx-auto mb-8 object-cover border-4 border-white shadow-lg">
+
+                <h1 class="text-5xl md:text-7xl font-extrabold text-gray-900 leading-tight">
+
+                    Hello, I'm <span class="text-blue-700">Sakthivel S</span>
+
+                </h1>
+
+                <p class="mt-6 text-xl md:text-2xl text-gray-700 font-medium">
+
+                    A passionate Computer Science student from Merit Haji Ismail Sahib Arts And Science College.
+
+                </p>
+
+                <a href="#projects" class="mt-12 inline-block bg-blue-700 text-white font-bold text-lg px-8 py-4 rounded-full shadow-lg hover:bg-blue-800 transition-all duration-300 transform hover:scale-105">
+
+                    View My Work
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- About / Education Section --><section id="about" class="py-20">
+
+            <div class="glass-card max-w-4xl mx-auto p-8 md:p-12">
+
+                <h2 class="section-title">About Me</h2>
+
+                <div class="text-center text-gray-700 space-y-4">
+
+                    <p class="text-lg">
+
+                        I am a dedicated and curious student pursuing my Bachelor of Science in Computer Science. I am passionate about solving problems and building useful applications with technology.
+
+                    </p>
+
+                    <div class="pt-6 border-t border-blue-200 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 text-left">
+
+                        <div>
+
+                            <strong class="text-blue-700">Name:</strong>
+
+                            <p>Sakthivel S</p>
+
+                        </div>
+
+                        <div>
+
+                            <strong class="text-blue-700">Roll No:</strong>
+
+                            <p>36624U18022</p>
+
+                        </div>
+
+                        <div>
+
+                            <strong class="text-blue-700">College:</strong>
+
+                            <p>Merit Haji Ismail Sahib Arts And Science College</p>
+
+                        </div>
+
+                        <div>
+
+                            <strong class="text-blue-700">University:</strong>
+
+                            <p>Thiruvalluvar University, Vellore</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Skills Section --><section id="skills" class="py-20">
+
+            <h2 class="section-title">My Skills</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                
+
+                <div class="skill-card">
+
+                    <h3 class="skill-title">HTML</h3>
+
+                    <p class="skill-desc">
+
+                        Proficient in structuring modern, semantic web pages. I have a strong understanding of forms, accessibility (a11y) principles, and how to create a logical content flow that is readable by both users and search engines.
+
+                    </p>
+
+                </div>
+
+                
+
+                <div class="skill-card">
+
+                    <h3 class="skill-title">CSS</h3>
+
+                    <p class="skill-desc">
+
+                        Skilled in styling beautiful and responsive websites. I am comfortable using modern CSS layouts like Flexbox and Grid, as well as utility-first frameworks like Tailwind CSS, to create pixel-perfect, mobile-first designs.
+
+                    </p>
+
+                </div>
+
+                <div class="skill-card">
+
+                    <h3 class="skill-title">Data Structures</h3>
+
+                    <p class="skill-desc">
+
+                        Strong grasp of fundamental data structures, including arrays, linked lists, stacks, queues, and trees. I understand how to choose the right structure to optimize code for performance, memory, and efficiency.
+
+                    </p>
+
+                </div>
+
+                <div class="skill-card">
+
+                    <h3 class="skill-title">Python</h3>
+
+                    <p class="skill-desc">
+
+                        Versatile in Python for a variety of tasks, from writing simple scripts to solve complex problems to building backend logic. I am familiar with its clean syntax and its powerful standard library for data manipulation and automation.
+
+                    </p>
+
+                </div>
+
+                <div class="skill-card">
+
+                    <h3 class="skill-title">C++ (Cpp)</h3>
+
+                    <p class="skill-desc">
+
+                        Solid foundation in C++ for object-oriented programming (OOP) and performance-critical applications. My experience with C++ has sharpened my understanding of memory management and low-level system interactions.
+
+                    </p>
+
+                </div>
+
+                <div class="skill-card">
+
+                    <h3 class="skill-title">Office Automation (OA)</h3>
+
+                    <p class="skill-desc">
+
+                        Experienced in using tools and scripts to automate repetitive tasks within the Microsoft Office suite. This includes managing data in Excel, creating macros, and streamlining workflows to improve productivity and accuracy.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Projects Section --><section id="projects" class="py-20">
+
+            <h2 class="section-title">My Projects</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+
+                
+
+                <!-- Project 1: Mini Calculator --><div class="glass-card p-6">
+
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">Mini Calculator</h3>
+
+                    <div id="calculator">
+
+                        <div id="calc-display">0</div>
+
+                        <div class="grid grid-cols-4 gap-3">
+
+                            <!-- Row 1 --><button class="calc-btn calc-btn-clear" data-op="C">C</button>
+
+                            <button class="calc-btn calc-btn-op" data-op="/">÷</button>
+
+                            <button class="calc-btn calc-btn-op" data-op="*">×</button>
+
+                            <button class="calc-btn calc-btn-op" data-op="<">&larr;</button>
+
+                            <!-- Row 2 --><button class="calc-btn calc-btn-num" data-num="7">7</button>
+
+                            <button class="calc-btn calc-btn-num" data-num="8">8</button>
+
+                            <button class="calc-btn calc-btn-num" data-num="9">9</button>
+
+                            <button class="calc-btn calc-btn-op" data-op="-">−</button>
+
+                            <!-- Row 3 --><button class="calc-btn calc-btn-num" data-num="4">4</button>
+
+                            <button class="calc-btn calc-btn-num" data-num="5">5</button>
+
+                            <button class="calc-btn calc-btn-num" data-num="6">6</button>
+
+                            <button class="calc-btn calc-btn-op" data-op="+">+</button>
+
+                            <!-- Row 4 --><button class="calc-btn calc-btn-num" data-num="1">1</button>
+
+                            <button class="calc-btn calc-btn-num" data-num="2">2</button>
+
+                            <button class="calc-btn calc-btn-num" data-num="3">3</button>
+
+                            <button class="calc-btn calc-btn-eq row-span-2" data-op="=">=</button>
+
+                            <!-- Row 5 --><button class="calc-btn calc-btn-num col-span-2" data-num="0">0</button>
+
+                            <button class="calc-btn calc-btn-num" data-num=".">.</button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Project 2: Digital Clock --><div class="glass-card p-6">
+
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">Digital Clock</h3>
+
+                    <div class="flex justify-center items-center h-full min-h-[300px]">
+
+                        <div id="digital-clock">00:00:00</div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Contact Section --><section id="contact" class="py-20">
+
+            <h2 class="section-title">Get In Touch</h2>
+
+            <div class="glass-card max-w-3xl mx-auto p-8 md:p-12 text-center">
+
+                <p class="text-lg text-gray-700 mb-8">
+
+                    I'm always open to discussing new projects, learning opportunities, or just connecting with other developers.
+
+                </p>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-6">
+
+                    <!-- Email --><a href="mailto:vels24019@gmail.com" class="inline-flex items-center justify-center gap-3 bg-blue-700 text-white font-medium px-6 py-3 rounded-full shadow-lg hover:bg-blue-800 transition-all duration-300 transform hover:scale-105">
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+
+                        </svg>
+
+                        Send an Email
+
+                    </a>
+
+                    <!-- GitHub --><a href="https://github.com/vels24019-web/NM-PROJECT.git" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 bg-gray-800 text-white font-medium px-6 py-3 rounded-full shadow-lg hover:bg-gray-900 transition-all duration-300 transform hover:scale-105">
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+
+                          <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+
+                        </svg>
+
+                        View GitHub Project
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer --><footer class="text-center p-6 mt-12 text-gray-600 text-sm">
+
+        © 2024 Sakthivel S. All rights reserved.
+
+    </footer>
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', function() {
+
+            
+
+            // --- Project 1: Digital Clock ---
+
+            const clockElement = document.getElementById('digital-clock');
+
+            
+
+            function updateClock() {
+
+                const now = new Date();
+
+                let h = now.getHours();
+
+                let m = now.getMinutes();
+
+                let s = now.getSeconds();
+
+                
+
+                // Add leading zeros
+
+                h = h < 10 ? '0' + h : h;
+
+                m = m < 10 ? '0' + m : m;
+
+                s = s < 10 ? '0' + s : s;
+
+                
+
+                if(clockElement) {
+
+                    clockElement.innerHTML = `${h}:${m}:${s}`;
+
+                }
+
+            }
+
+            
+
+            setInterval(updateClock, 1000);
+
+            updateClock(); // Initial call to show clock immediately
+
+            // --- Project 2: Mini Calculator ---
+
+            const calcDisplay = document.getElementById('calc-display');
+
+            const calcButtonsContainer = document.querySelector('#calculator .grid');
+
+            
+
+            let currentOperand = '0';
+
+            let previousOperand = '';
+
+            let operation = null;
+
+            function updateDisplay() {
+
+                if(calcDisplay) {
+
+                    calcDisplay.textContent = currentOperand;
+
+                }
+
+            }
+
+            function clear() {
+
+                currentOperand = '0';
+
+                previousOperand = '';
+
+                operation = null;
+
+                updateDisplay();
+
+            }
+
+            function appendNumber(number) {
+
+                if (currentOperand === '0' && number !== '.') {
+
+                    currentOperand = number;
+
+                } else {
+
+                    if (number === '.' && currentOperand.includes('.')) return;
+
+                    currentOperand += number;
+
+                }
+
+                updateDisplay();
+
+            }
+
+            function chooseOperation(op) {
+
+                if (op === '<') { // Backspace
+
+                    currentOperand = currentOperand.slice(0, -1);
+
+                    if (currentOperand === '') currentOperand = '0';
+
+                    updateDisplay();
+
+                    return;
+
+                }
+
+                if (op === 'C') {
+
+                    clear();
+
+                    return;
+
+                }
+
+                if (currentOperand === '') return;
+
+                if (previousOperand !== '') {
+
+                    calculate();
+
+                }
+
+                operation = op;
+
+                previousOperand = currentOperand;
+
+                currentOperand = '';
+
+                // Don't update display here, wait for next number
+
+            }
+
+            
+
+            function calculate() {
+
+                let computation;
+
+                const prev = parseFloat(previousOperand);
+
+                const current = parseFloat(currentOperand);
+
+                if (isNaN(prev) || isNaN(current)) return;
+
+                
+
+                switch (operation) {
+
+                    case '+': computation = prev + current; break;
+
+                    case '-': computation = prev - current; break;
+
+                    case '*': computation = prev * current; break;
+
+                    case '/': 
+
+                        if (current === 0) {
+
+                            alert("Cannot divide by zero!");
+
+                            clear();
+
+                            return;
+
+                        }
+
+                        computation = prev / current; 
+
+                        break;
+
+                    default: return;
+
+                }
+
+                currentOperand = computation.toString();
+
+                operation = null;
+
+                previousOperand = '';
+
+                updateDisplay();
+
+            }
+
+            if(calcButtonsContainer) {
+
+                calcButtonsContainer.addEventListener('click', (e) => {
+
+                    const
